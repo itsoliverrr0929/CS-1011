@@ -526,13 +526,13 @@ def createEffectSelections():
     leftCardPos = tkinter.LabelFrame(leftCardMargin, text=effect1[0]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     leftCardPos.pack_propagate(False)
     leftCardPos.pack()
-    leftCardPosTitle = tkinter.Label(leftCardPos, text=effect1[0]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    leftCardPosTitle = tkinter.Label(leftCardPos, text=effect1[0]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     leftCardPosTitle.pack()
 
     leftCardNeg = tkinter.LabelFrame(leftCardMargin, text=effect1[1]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     leftCardNeg.pack_propagate(False)
     leftCardNeg.pack()
-    leftCardNegTitle = tkinter.Label(leftCardNeg, text=effect1[1]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    leftCardNegTitle = tkinter.Label(leftCardNeg, text=effect1[1]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     leftCardNegTitle.pack()
 
     def onLeftFrameClick(_position):
@@ -560,13 +560,13 @@ def createEffectSelections():
     middleCardPos = tkinter.LabelFrame(middleCardMargin, text=effect2[0]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     middleCardPos.pack_propagate(False)
     middleCardPos.pack()
-    middleCardPosTitle = tkinter.Label(middleCardPos, text=effect2[0]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    middleCardPosTitle = tkinter.Label(middleCardPos, text=effect2[0]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     middleCardPosTitle.pack()
 
     middleCardNeg = tkinter.LabelFrame(middleCardMargin, text=effect2[1]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     middleCardNeg.pack_propagate(False)
     middleCardNeg.pack()
-    middleCardNegTitle = tkinter.Label(middleCardNeg, text=effect2[1]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    middleCardNegTitle = tkinter.Label(middleCardNeg, text=effect2[1]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     middleCardNegTitle.pack()
 
     def onMiddleFrameClick(_position):
@@ -594,13 +594,13 @@ def createEffectSelections():
     rightCardPos = tkinter.LabelFrame(rightCardMargin, text=effect3[0]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     rightCardPos.pack_propagate(False)
     rightCardPos.pack()
-    rightCardPosTitle = tkinter.Label(rightCardPos, text=effect3[0]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    rightCardPosTitle = tkinter.Label(rightCardPos, text=effect3[0]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     rightCardPosTitle.pack()
 
     rightCardNeg = tkinter.LabelFrame(rightCardMargin, text=effect3[1]["name"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", width=windowWidth * 0.2, height = windowHeight * 0.4, font=("sans-serif", 22))
     rightCardNeg.pack_propagate(False)
     rightCardNeg.pack()
-    rightCardNegTitle = tkinter.Label(rightCardNeg, text=effect3[1]["description"], font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
+    rightCardNegTitle = tkinter.Label(rightCardNeg, text=effect3[1]["description"], bg="#111111", fg="#eeeeee", highlightcolor="#111111", highlightbackground="#111111", font=("sans-serif", 18), wraplength=windowWidth * 0.19, justify="left")
     rightCardNegTitle.pack()
     def onRightFrameClick(_position):
         global pauseRenderLoop, lastTime, usedEffects
