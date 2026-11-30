@@ -12,6 +12,7 @@ pygame.mixer.music.play(loops=-1)
 gunSound = pygame.mixer.Sound("shot.mp3")
 gunSound.set_volume(0.5)
 
+startTime = time.perf_counter()
 
 playerHitSound = pygame.mixer.Sound("playerHit.mp3")
 playerHitSound.set_volume(5.0)
@@ -94,8 +95,8 @@ def gameOver():
     global pauseRenderLoop
     pauseRenderLoop = True
     root.destroy()
-    import LoseScreen_V1
-    LoseScreen_V1.setScore(points)
+    import WinScreen_V3
+    WinScreen_V3.setScore(points, time.perf_counter() - startTime)
     return
 
 def decreasePlayerHealth():
