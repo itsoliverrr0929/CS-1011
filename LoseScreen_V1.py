@@ -1,5 +1,5 @@
 #Joshua Chan
-import tkinter
+import tkinter, random
 #Functions
 def Try_Again():
     print("Restart")
@@ -21,14 +21,22 @@ lose_Label = tkinter.Label(lose, text= "You Lose"
 )
 lose_Label.place(x=360, y=180, anchor= "center")
 
-Tip_Label = tkinter.Label(lose, text= "Tip: You can shoot to move"
+tips = [
+    "You can shoot to move.",
+    "Enemies are dangerous, and should be avoided.",
+    "Try not getting hit.",
+    "Things tend to be destroyed if you shoot them enough.",
+    "You lose health when you bump into enemies. This should be avoided."
+]
+
+Tip_Label = tkinter.Label(lose, text= "Tip: " + random.choice(tips)
 , font=("Arial",20)
 , fg="black"
 , bg="gray"
 )
 Tip_Label.place(x=360, y=425, anchor= "center")
 
-highscore_Label = tkinter.Label(lose,text= "Highscore: 67"
+highscore_Label = tkinter.Label(lose,text= "Score: 67"
 ,font= ("Arial",30)
 ,fg = "red"
 ,bg = "black"
@@ -52,4 +60,7 @@ Menu_Btn= tkinter.Button(lose, text="Menu"
 )
 Menu_Btn.place(x=360, y=360, anchor= "center")
 
-lose.mainloop()
+def setScore(score):
+    global highscore_Label, lose
+    highscore_Label.config(text = "Score: " + str(score))
+    lose.mainloop()

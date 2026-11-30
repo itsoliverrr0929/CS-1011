@@ -93,7 +93,9 @@ level = 1
 def gameOver():
     global pauseRenderLoop
     pauseRenderLoop = True
-    print("Game over")
+    root.destroy()
+    import LoseScreen_V1
+    LoseScreen_V1.setScore(points)
     return
 
 def decreasePlayerHealth():
@@ -175,7 +177,7 @@ ENEMY_TYPES = {
     "speedy": [1, 400, 15, "#279466", "#1f6f6a", 2],
     "ranger": [1, 200, 17, "#D5D159", "#b66d3a", 3],
     "bullet": [1, 0, 3, "#E43232", "#411D1D", 0],
-    "BOSS": [20, 150, 70, "#9622aa", "#55004E", 10]
+    "BOSS": [40, 150, 70, "#9622aa", "#55004E", 10]
 }
 
 # Boss enemy stuff
@@ -678,7 +680,7 @@ def handleBulletCollision(projectileIndex):
         enemyRadius = ENEMY_TYPES[enemy["type"]][2]
         distance = math.sqrt(math.pow(enemy["position"]["x"] - projectile[1]["x"], 2) + math.pow(enemy["position"]["y"] - projectile[1]["y"], 2))
         if(distance <= enemyRadius):
-            playerHitSound.play().set_volume(random.random() + 5.0)
+            playerHitSound.play().set_volume(random.random() * 0.5 + 0.5)
             # Collide!
             dmg = projectileDamage
             if(random.random() < critChance):
