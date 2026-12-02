@@ -85,8 +85,9 @@ play_again_button = tkinter.Button(
     font=("Arial", 22, "bold"),
     fg="white",
     bg="#db7f1d",
-    activeforeground="white",
+    activeforeground="black",
     activebackground="#b96512",
+    foreground="black",
     width=14,
     command=try_again
 )
@@ -100,8 +101,9 @@ menu_button = tkinter.Button(
     font=("Arial", 20),
     fg="white",
     bg="#2c6e49",
-    activeforeground="white",
+    activeforeground="black",
     activebackground="#1b4d33",
+    foreground="black",
     width=10,
     command=open_menu
 )

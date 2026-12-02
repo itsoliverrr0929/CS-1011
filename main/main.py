@@ -359,7 +359,7 @@ def heatHazeActivate():
 gunKnockback = 500
 def rocketPropulsionActivate():
     global gunKnockback
-    gunKnockback += 50
+    gunKnockback += 150
 
 slowChance = 0.0
 def hoarfrostActivate():
@@ -376,6 +376,11 @@ def strafeActivate():
     global strafeActive
     strafeActive = True
 
+hordeStrengthActive = False
+def hordeStrengthActivate():
+    global hordeStrengthActive
+    hordeStrengthActive = True
+
 # Positive / Negative effects on level up
 # Each is an array of arrays. Each index is a level of effect.
 # The higher the level, the stronger the positive / negative effect.
@@ -386,7 +391,7 @@ positiveLevelEffects = [
     [ # lv. 1 effects
         {
             "name": "Bandage",
-            "description": "Restore +1 health",
+            "description": "Restore +1 health.",
             "onActivate": bandageActivate
         },
         {
@@ -418,18 +423,18 @@ positiveLevelEffects = [
         },
         {
             "name": "Bullet Heck",
-            "description": "+1 bullets per shot",
+            "description": "+1 bullets per shot.",
             "onActivate": bulletHeckActivate
         },
         {
             "name": "Superheated",
-            "description": "Critical hits deal more damage",
+            "description": "Critical hits deal more damage.",
             "onActivate": superheatedActivate,
             "prerequisite": ["Shatterbolt"]
         },
         {
             "name": "Keen Eye",
-            "description": "Critical hits are more likely",
+            "description": "Critical hits are more likely.",
             "onActivate": keenEyeActivate,
             "prerequisite": ["Shatterbolt"]
         }
@@ -437,25 +442,25 @@ positiveLevelEffects = [
     [ # lv. 3 effects
         {
             "name": "Ricochet Bullets",
-            "description": "+3 bullet screen bounces",
+            "description": "+3 bullet screen bounces.",
             "onActivate": ricochetBulletsActivate
         },
         {
             "name": "Shatterbolt",
-            "description": "Bullets have a chance to do critical hits",
+            "description": "Bullets have a chance to do critical hits.",
             "onActivate": shatterboltActivate,
             "antiprerequisite": ["Shatterbolt"]
         },
         {
             "name": "Momentum",
-            "description": "Every consecutive critical hit increases damage while the streak lasts",
+            "description": "Every consecutive critical hit increases damage while the streak lasts.",
             "onActivate": momentumActivate,
             "prerequisite": ["Shatterbolt"],
             "antiprerequisite": ["Momentum"]
         },
         {
             "name": "Cold Snap",
-            "description": "Critical hits deal double damage to slowed enemies",
+            "description": "Critical hits deal double damage to slowed enemies.",
             "onActivate": coldSnapActivate,
             "prerequisite": ["Hoarfrost", "Shatterbolt"],
             "antiprerequisite": ["Cold Snap"]
@@ -466,24 +471,24 @@ negativeLevelEffects = [
     [ # lv. 1 effects
         {
             "name": "Reinforcements",
-            "description": "Enemies spawn faster",
+            "description": "Enemies spawn faster.",
             "onActivate": reinforcementsActivate
         },
         {
             "name": "Cardio",
-            "description": "Enemies move faster",
+            "description": "Enemies move faster.",
             "onActivate": cardioActivate
         }
     ],
     [ # lv. 2 effects
         {
             "name": "Myopia",
-            "description": "Bullets become less accurate",
+            "description": "Bullets become less accurate.",
             "onActivate": myopiaActivate
         },
         {
             "name": "Steelskin",
-            "description": "Enemies gain more health",
+            "description": "Enemies gain more health.",
             "onActivate": steelskinActivate
         },
         {
@@ -495,7 +500,7 @@ negativeLevelEffects = [
     [ # lv. 3 effects
         {
             "name": "Electric Fence",
-            "description": "The edge of the screen is damaging",
+            "description": "The edge of the screen is damaging.",
             "onActivate": electricFenceActivate
         },
         {
@@ -512,7 +517,13 @@ negativeLevelEffects = [
             "name": "Strafe",
             "description": "Shooting pushes you to the side instead of backwards. What's physics?",
             "onActivate": strafeActivate,
-            "antiprerequisite": "Strafe"
+            "antiprerequisite": ["Strafe"]
+        },
+        {
+            "name": "Horde Strength",
+            "description": "The more enemies on field, the faster they become.",
+            "onActivate": hordeStrengthActivate,
+            "antiprerequisite": ["Horde Strength"]
         }
     ]
 ]
@@ -856,13 +867,13 @@ def renderLoop():
     canvas.itemconfigure(playerEmptyAmmoSlice, extent = min((1 - playerAmmo / PLAYER_MAX_AMMO) * 360, 359.9))
     moveCenterTo(playerEmptyAmmoSlice, playerPosition["x"] + 1, playerPosition["y"] + 1)
 
-    if(math.sqrt(math.pow(playerVelocity["x"], 2) + math.pow(playerVelocity["y"], 2)) > 400 and random.random() > 0.4):
+    if(math.sqrt(math.pow(playerVelocity["x"], 2) + math.pow(playerVelocity["y"], 2)) > 300 and random.random() > 0.7):
         createParticleBurst(
                 2,
                 playerPosition,
                 "#509850",
                 0,
-                math.tau, 1, 1, 0.4)
+                math.tau, 1, 1, 0.6)
 
 
     # Constraining player positions to the screen bounds.
@@ -944,6 +955,10 @@ def renderLoop():
             }
         )
 
+    hordeAdditive = 0
+    if(hordeStrengthActive):
+        hordeAdditive = 0.1 * (len(enemies) - 1)
+    
     # Move enemies towards player depending on their speed.
     for enemy in enemies:
         playerAngle = math.atan2(playerPosition["y"] - enemy["position"]["y"], playerPosition["x"] - enemy["position"]["x"])
@@ -951,8 +966,8 @@ def renderLoop():
             "x": math.cos(playerAngle) * ENEMY_TYPES[enemy["type"]][1],
             "y": math.sin(playerAngle) * ENEMY_TYPES[enemy["type"]][1]
         }
-        enemy["velocity"]["x"] += moveTowardsPlayerVelocity["x"] * dt
-        enemy["velocity"]["y"] += moveTowardsPlayerVelocity["y"] * dt
+        enemy["velocity"]["x"] += moveTowardsPlayerVelocity["x"] * dt * (1.0 + hordeAdditive)
+        enemy["velocity"]["y"] += moveTowardsPlayerVelocity["y"] * dt * (1.0 + hordeAdditive)
         enemy["position"]["x"] += enemy["velocity"]["x"] * math.pow(0.5, enemy["frostSlow"]) * dt
         enemy["position"]["y"] += enemy["velocity"]["y"] * math.pow(0.5, enemy["frostSlow"]) * dt
 

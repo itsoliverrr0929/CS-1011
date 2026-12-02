@@ -8,16 +8,17 @@ from playsound3 import playsound
 #Functions
 #Sound Functions
 def play_adler_message():
-    playsound("Sounds/fart-no-bark.mp3")
+    playsound("assets/fart-no-bark.mp3")
     #Add whatever sound you want to play for your msg
 def play_joshua_message():
-    playsound("bark-fart-sound.mp3")
+    playsound("assets/bark-fart-sound.mp3")
 def play_oliver_message():
-    playsound("discord-cat-scream.mp3")
+    playsound("assets/discord-cat-scream.mp3")
 
 #Button Functions
 def back_button():
     credit.destroy()
+    import menuScreen
     #Sends you back to the menu screen
 def sources_button():
     #Closes the credit screen
@@ -91,8 +92,7 @@ def Credit_Screen():
     Joshua_Label= tk.Label(credit,text="Joshua"+
                            "\n"+"Credit&Source Screen+code, "+
                            "\n"+"Menu Screen+code, "+
-                           "\n" + "Win Screen+code" +
-                           "\n"+"The bark fart"
+                           "\n" + "Win Screen+code"
                            ,font=("Arial",15),fg="black",bg="gray")
     Oliver_Label= tk.Label(credit,text="Oliver"+
                            "\n"+"Win screen_V3+code"+
