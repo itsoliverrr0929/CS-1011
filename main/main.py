@@ -90,6 +90,10 @@ points = 0
 nextPointLevel = 10
 level = 1
 
+directionsImg = tkinter.PhotoImage(file = "./assets/directions.png").subsample(2,2)
+directionsLabel = tkinter.Label(root, image = directionsImg, bg = "#74b560", borderwidth=0)
+directionsLabel.place(x = 640, y = 200, anchor = "center")
+destroyedDirections = False
 
 def gameOver():
     global pauseRenderLoop
@@ -927,8 +931,8 @@ def renderLoop():
         }
         enemy["velocity"]["x"] += moveTowardsPlayerVelocity["x"] * dt
         enemy["velocity"]["y"] += moveTowardsPlayerVelocity["y"] * dt
-        enemy["position"]["x"] += enemy["velocity"]["x"] * math.pow(0.9, enemy["frostSlow"]) * dt
-        enemy["position"]["y"] += enemy["velocity"]["y"] * math.pow(0.9, enemy["frostSlow"]) * dt
+        enemy["position"]["x"] += enemy["velocity"]["x"] * math.pow(0.5, enemy["frostSlow"]) * dt
+        enemy["position"]["y"] += enemy["velocity"]["y"] * math.pow(0.5, enemy["frostSlow"]) * dt
 
         if(random.random() < 0.1 * enemy["frostSlow"]):
             createParticleBurst(
@@ -983,7 +987,9 @@ def createProjectile(position, velocity):
 
 # Firing function
 def doFire():
-    global playerAmmo
+    global playerAmmo, destroyedDirections
+    destroyedDirections = True
+    directionsLabel.destroy()
     if(playerAmmo > 0):
         gunSound.play().set_volume(random.random() * 0.5 + 0.5)
         playerVelocity["x"] -= math.cos(gunAngle) * gunKnockback
