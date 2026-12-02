@@ -200,7 +200,8 @@ def createBossEnemy():
         "velocity": {"x": 0, "y": 0},
         "health": BOSS_DATA[0],
         "type": "BOSS",
-        "dashCooldown": 1
+        "dashCooldown": 1,
+        "frostSlow": 0
     })
 
 def handleBossSpecialBehavior(enemy, dt):
@@ -245,6 +246,7 @@ def createRangerBullet(pos):
         "velocity": {"x": math.cos(angle), "y": math.sin(angle)},
         "angle": angle,
         "health": BULLET_DATA[0],
+        "frostSlow": 0,
         "type": "bullet"
     })
 
@@ -355,6 +357,16 @@ def rocketPropulsionActivate():
     global gunKnockback
     gunKnockback += 50
 
+slowChance = 0.0
+def hoarfrostActivate():
+    global slowChance
+    slowChance += 0.05
+
+coldSnapActive = False
+def coldSnapActivate():
+    global coldSnapActive
+    coldSnapActive = True
+
 # Positive / Negative effects on level up
 # Each is an array of arrays. Each index is a level of effect.
 # The higher the level, the stronger the positive / negative effect.
@@ -364,14 +376,24 @@ usedEffects = []
 positiveLevelEffects = [
     [ # lv. 1 effects
         {
-            "name": "Bullet Heck",
-            "description": "+1 bullets per shot",
-            "onActivate": bulletHeckActivate
-        },
-        {
             "name": "Bandage",
             "description": "Restore +1 health",
             "onActivate": bandageActivate
+        },
+        {
+            "name": "Hoarfrost",
+            "description": "Bullets have a chance to slow enemies.",
+            "onActivate": hoarfrostActivate
+        },
+        {
+            "name": "Ammo Box",
+            "description": "You can hold more ammo.",
+            "onActivate": ammoBoxActivate
+        },
+        {
+            "name": "High Caliber",
+            "description": "Bullets deal more damage.",
+            "onActivate": highCaliberActivate
         }
     ],
     [ # lv. 2 effects
@@ -381,31 +403,26 @@ positiveLevelEffects = [
             "onActivate": piercingRoundsActivate
         },
         {
-            "name": "High Caliber",
-            "description": "Bullets deal more damage.",
-            "onActivate": highCaliberActivate
-        },
-        {
-            "name": "Ammo Box",
-            "description": "Can hold more ammo.",
-            "onActivate": ammoBoxActivate
-        },
-        {
             "name": "Quickloader",
             "description": "Lower reload time.",
             "onActivate": onQuickloaderActivate
         },
         {
+            "name": "Bullet Heck",
+            "description": "+1 bullets per shot",
+            "onActivate": bulletHeckActivate
+        },
+        {
             "name": "Superheated",
             "description": "Critical hits deal more damage",
             "onActivate": superheatedActivate,
-            "prerequisite": "Shatterbolt"
+            "prerequisite": ["Shatterbolt"]
         },
         {
             "name": "Keen Eye",
             "description": "Critical hits are more likely",
             "onActivate": keenEyeActivate,
-            "prerequisite": "Shatterbolt"
+            "prerequisite": ["Shatterbolt"]
         }
     ],
     [ # lv. 3 effects
@@ -418,14 +435,21 @@ positiveLevelEffects = [
             "name": "Shatterbolt",
             "description": "Bullets have a chance to do critical hits",
             "onActivate": shatterboltActivate,
-            "antiprerequisite": "Shatterbolt"
+            "antiprerequisite": ["Shatterbolt"]
         },
         {
             "name": "Momentum",
             "description": "Every consecutive critical hit increases damage while the streak lasts",
             "onActivate": momentumActivate,
-            "prerequisite": "Shatterbolt",
-            "antiprerequisite": "Momentum"
+            "prerequisite": ["Shatterbolt"],
+            "antiprerequisite": ["Momentum"]
+        },
+        {
+            "name": "Cold Snap",
+            "description": "Critical hits deal double damage to slowed enemies",
+            "onActivate": coldSnapActivate,
+            "prerequisite": ["Hoarfrost", "Shatterbolt"],
+            "antiprerequisite": ["Cold Snap"]
         }
     ]
 ]
@@ -508,11 +532,11 @@ def pickRandomEffects():
     level = random.choice(WEIGHTS)
 
     randomPosEffect = random.choice(positiveLevelEffects[level])
-    while(("prerequisite" in randomPosEffect and not randomPosEffect["prerequisite"] in usedEffects) or ("antiprerequisite" in randomPosEffect and randomPosEffect["antiprerequisite"] in usedEffects)):
+    while(("prerequisite" in randomPosEffect and not set(randomPosEffect["prerequisite"]).issubset(usedEffects)) or ("antiprerequisite" in randomPosEffect and not set(randomPosEffect["antiprerequisite"]).isdisjoint(usedEffects))):
         randomPosEffect = random.choice(positiveLevelEffects[level])
 
     randomNegEffect = random.choice(negativeLevelEffects[level])
-    while(("prerequisite" in randomNegEffect and not randomNegEffect["prerequisite"] in usedEffects) or ("antiprerequisite" in randomNegEffect and randomNegEffect["antiprerequisite"] in usedEffects)):
+    while(("prerequisite" in randomNegEffect and not set(randomNegEffect["prerequisite"]).issubset(usedEffects)) or ("antiprerequisite" in randomNegEffect and not set(randomNegEffect["antiprerequisite"]).isdisjoint(usedEffects))):
         randomNegEffect = random.choice(negativeLevelEffects[level])
     
     return [randomPosEffect, randomNegEffect, cardRarities[level]]
@@ -647,7 +671,8 @@ def createEnemy(type, position):
         "position": position,
         "velocity": {"x": 0, "y": 0},
         "health": ENEMY_TYPES[type][0],
-        "type": type
+        "type": type,
+        "frostSlow": 0
     })
 
 def doBulletCritEffects(pos):
@@ -688,10 +713,15 @@ def handleBulletCollision(projectileIndex):
                 dmg *= critMultiplier + critAdditive
                 if(momentumActive):
                     critAdditive += 0.1
+                if(coldSnapActive and enemy["frostSlow"]):
+                    dmg *= 2
                 doBulletCritEffects(projectile[1])
             else:
                 critAdditive = 0
 
+            # Dealing with enemy slow if that exists
+            if(random.random() < slowChance):
+                enemy["frostSlow"] += 1
             
             enemy["health"] -= dmg
             if(enemy["health"] <= 0):
@@ -897,8 +927,16 @@ def renderLoop():
         }
         enemy["velocity"]["x"] += moveTowardsPlayerVelocity["x"] * dt
         enemy["velocity"]["y"] += moveTowardsPlayerVelocity["y"] * dt
-        enemy["position"]["x"] += enemy["velocity"]["x"] * dt
-        enemy["position"]["y"] += enemy["velocity"]["y"] * dt
+        enemy["position"]["x"] += enemy["velocity"]["x"] * math.pow(0.9, enemy["frostSlow"]) * dt
+        enemy["position"]["y"] += enemy["velocity"]["y"] * math.pow(0.9, enemy["frostSlow"]) * dt
+
+        if(random.random() < 0.1 * enemy["frostSlow"]):
+            createParticleBurst(
+                random.randint(1, 2),
+                enemy["position"],
+                "#2f83dd",
+                0, math.pi * 2, 5, 4, 0.2)
+        
         canvas.moveto(
             enemy["instance"],
             enemy["position"]["x"] - ENEMY_TYPES[enemy["type"]][2] - 3,
