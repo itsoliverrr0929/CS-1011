@@ -5,16 +5,16 @@ import tkinter, math, time, random, ctypes, pygame
 pygame.mixer.init()
 pygame.mixer.set_num_channels(16)
 
-pygame.mixer.music.load("bkm.mp3")
+pygame.mixer.music.load("./assets/bkm.mp3")
 pygame.mixer.music.set_volume(0.5)
 pygame.mixer.music.play(loops=-1)
 
-gunSound = pygame.mixer.Sound("shot.mp3")
+gunSound = pygame.mixer.Sound("./assets/shot.mp3")
 gunSound.set_volume(0.5)
 
 startTime = time.perf_counter()
 
-playerHitSound = pygame.mixer.Sound("playerHit.mp3")
+playerHitSound = pygame.mixer.Sound("./assets/playerHit.mp3")
 playerHitSound.set_volume(5.0)
 
 root = tkinter.Tk()
