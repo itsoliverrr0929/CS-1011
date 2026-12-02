@@ -50,4 +50,4 @@ build more powerful!
 
 Features 13 buffs and 10 debuffs.
 
-Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/main
+Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/project-monster-slayers
