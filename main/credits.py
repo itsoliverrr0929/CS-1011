@@ -64,9 +64,9 @@ def Credit_Screen():
     credit.title("Credit Screen")
 
     #Images
-    Adler_Img= PhotoImage(file="Adler.png")
-    Joshua_Img= PhotoImage(file="Joshua.png") 
-    Oliver_Img=PhotoImage(file="Oliver.png")
+    Adler_Img= PhotoImage(file="assets/Adler.png")
+    Joshua_Img= PhotoImage(file="assets/Joshua.png") 
+    Oliver_Img=PhotoImage(file="assets/Oliver.png")
 
     Adler_Img=Adler_Img.subsample(4,4)
     Joshua_Img=Joshua_Img.subsample(1,1)

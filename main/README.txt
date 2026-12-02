@@ -5,6 +5,17 @@
 * Oliver Ho (itsoliverrr0929)
 * Joshua Chan (JoshuaC445)
 
+--Assets Credits--
+SFX:
+https://www.myinstants.com/en/instant/dog-bark-fart-17996/
+https://www.myinstants.com/en/instant/fart-no-bark-83517/
+https://www.myinstants.com/en/instant/discord-cat-scream-35076/
+
+IMAGES:
+https://tenor.com/view/gog-alien-dog-gog-alien-alien-dog-gif-9397488283710425951
+
+All other assets were created / taken by Adler.
+
 --Modules Used--
 * tkinter
 * math
@@ -28,7 +39,7 @@ of movement, so your limited ammo must be conserved for both picking off enemies
 --Upgrades--
 Every certain amount of points (which you gain from destroying enemies), you gain an upgrade. During this
 period, you can pick one of three cards given to you. Each card has both a buff and a debuff attached to 
-t; to take the card is to take both the buff and debuff. Each upgrade is a matter of risk and reward: the
+it; to take the card is to take both the buff and debuff. Each upgrade is a matter of risk and reward: the
 better the rarity of the buff, the worse the debuff will also be. Manage your upgrades accordingly to survive!
 
 Certain cards can only be discovered when you already have certain upgrades. For example, the Keen Eye
