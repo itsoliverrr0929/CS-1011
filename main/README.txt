@@ -48,5 +48,6 @@ upgrade (increased critical hit chance) can only be found when you already have 
 (gives bullets a chance to do critical hits). Find special powerful synergies between cards to make your
 build more powerful!
 
+Features 13 buffs and 10 debuffs.
 
 Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/project-monster-slayers
