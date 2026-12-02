@@ -11,7 +11,7 @@ def try_again():
 
 def open_menu():
     win.destroy()
-    import MenuScreen_V1
+    import menuScreen
 
 
 # Window setup

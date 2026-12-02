@@ -99,8 +99,8 @@ def gameOver():
     global pauseRenderLoop
     pauseRenderLoop = True
     root.destroy()
-    import WinScreen_V3
-    WinScreen_V3.setScore(points, time.perf_counter() - startTime)
+    import winScreen
+    winScreen.setScore(points, time.perf_counter() - startTime)
     return
 
 def decreasePlayerHealth():
