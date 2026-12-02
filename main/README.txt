@@ -49,4 +49,4 @@ upgrade (increased critical hit chance) can only be found when you already have 
 build more powerful!
 
 
-Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/main
+Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/project-monster-slayers
