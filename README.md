@@ -3,7 +3,7 @@
 **Contributors:**
 - Adler Vuong (Javaappa)
 - Oliver Ho (itsoliverrr0929)
-- Joshua Chan (TBA)
+- Joshua Chan (JoshuaC445)
 
 **Modules Used:**
 - tkinter
@@ -12,4 +12,4 @@
 - random
 - ctypes
 - pygame
-
+- playsound
