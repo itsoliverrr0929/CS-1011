@@ -32,8 +32,8 @@ canvas = tkinter.Canvas(root, width = 1280, height = 720, bg = "#74b560")
 canvas.pack(expand = True, fill = tkinter.BOTH)
 
 # Player Code
-playerPosition = {"x": 0, "y": 0}
-playerVelocity = {"x": 1400, "y": 900}
+playerPosition = {"x": 0, "y": 400}
+playerVelocity = {"x": 2600, "y": 0}
 playerAmmo = 6
 
 PLAYER_RADIUS_SIZE = 20
@@ -371,6 +371,11 @@ def coldSnapActivate():
     global coldSnapActive
     coldSnapActive = True
 
+strafeActive = False
+def strafeActivate():
+    global strafeActive
+    strafeActive = True
+
 # Positive / Negative effects on level up
 # Each is an array of arrays. Each index is a level of effect.
 # The higher the level, the stronger the positive / negative effect.
@@ -502,6 +507,12 @@ negativeLevelEffects = [
             "name": "Heat Haze",
             "description": "Rarer enemies join the field.",
             "onActivate": heatHazeActivate
+        },
+        {
+            "name": "Strafe",
+            "description": "Shooting pushes you to the side instead of backwards. What's physics?",
+            "onActivate": strafeActivate,
+            "antiprerequisite": "Strafe"
         }
     ]
 ]
@@ -765,6 +776,7 @@ def handlePlayerEnemyCollision(enemy):
     distance = math.sqrt(math.pow(enemy["position"]["x"] - playerPosition["x"], 2) + math.pow(enemy["position"]["y"] - playerPosition["y"], 2))
     if(distance < minDistanceToCollide):
         decreasePlayerHealth()
+        
         playerVelocity["x"] += math.cos(math.atan2(playerPosition["y"] - enemy["position"]["y"], playerPosition["x"] - enemy["position"]["x"])) * 500
         playerVelocity["y"] += math.sin(math.atan2(playerPosition["y"] - enemy["position"]["y"], playerPosition["x"] - enemy["position"]["x"])) * 500
         if(enemy["type"] == "bullet"):
@@ -790,6 +802,7 @@ def createParticle(position, color, velocity, lifetime):
         fill = color,
         outline = ""
     )
+    canvas.tag_lower(particleInstance)
     particles.append({
         "instance": particleInstance,
         "velocity": velocity,
@@ -842,6 +855,15 @@ def renderLoop():
     canvas.moveto(player, playerPosition["x"] - PLAYER_RADIUS_SIZE - 3, playerPosition["y"] - PLAYER_RADIUS_SIZE - 3)
     canvas.itemconfigure(playerEmptyAmmoSlice, extent = min((1 - playerAmmo / PLAYER_MAX_AMMO) * 360, 359.9))
     moveCenterTo(playerEmptyAmmoSlice, playerPosition["x"] + 1, playerPosition["y"] + 1)
+
+    if(math.sqrt(math.pow(playerVelocity["x"], 2) + math.pow(playerVelocity["y"], 2)) > 400 and random.random() > 0.4):
+        createParticleBurst(
+                2,
+                playerPosition,
+                "#509850",
+                0,
+                math.tau, 1, 1, 0.4)
+
 
     # Constraining player positions to the screen bounds.
     if(playerPosition["x"] < 0):
@@ -992,8 +1014,13 @@ def doFire():
     directionsLabel.destroy()
     if(playerAmmo > 0):
         gunSound.play().set_volume(random.random() * 0.5 + 0.5)
-        playerVelocity["x"] -= math.cos(gunAngle) * gunKnockback
-        playerVelocity["y"] -= math.sin(gunAngle) * gunKnockback
+
+        angleAdditive = 0
+        if(strafeActive):
+            angleAdditive = math.pi / 2
+
+        playerVelocity["x"] -= math.cos(angleAdditive + gunAngle) * gunKnockback
+        playerVelocity["y"] -= math.sin(angleAdditive + gunAngle) * gunKnockback
         for i in range(projectilesPerShot):
             angleOffset = random.uniform(-projectileSpread / 2, projectileSpread / 2)
             createProjectile(
