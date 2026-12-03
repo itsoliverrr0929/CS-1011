@@ -8,12 +8,12 @@ from playsound3 import playsound
 #Functions
 #Sound Functions
 def play_adler_message():
-    playsound("assets/fart-no-bark.mp3")
+    playsound("./assets/fart-no-bark.mp3")
     #Add whatever sound you want to play for your msg
 def play_joshua_message():
-    playsound("assets/bark-fart-sound.mp3")
+    playsound("./assets/bark-fart-sound.mp3")
 def play_oliver_message():
-    playsound("assets/discord-cat-scream.mp3")
+    playsound("./assets/discord-cat-scream.mp3")
 
 #Button Functions
 def back_button():
@@ -65,9 +65,9 @@ def Credit_Screen():
     credit.title("Credit Screen")
 
     #Images
-    Adler_Img= PhotoImage(file="assets/Adler.png")
-    Joshua_Img= PhotoImage(file="assets/Joshua.png") 
-    Oliver_Img=PhotoImage(file="assets/Oliver.png")
+    Adler_Img= PhotoImage(file="./assets/Adler.png")
+    Joshua_Img= PhotoImage(file="./assets/Joshua.png") 
+    Oliver_Img=PhotoImage(file="./assets/Oliver.png")
 
     Adler_Img=Adler_Img.subsample(4,4)
     Joshua_Img=Joshua_Img.subsample(1,1)
