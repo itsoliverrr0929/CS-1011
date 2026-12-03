@@ -1,7 +1,7 @@
 ---CS 1010-01 / CS 1011-01 FINAL PROJECT: Project Monster Slayers---
 
 --Contributors--
-* Adler Vuong (Javaappa)
+* Adler Vuong (Javaappa353)
 * Oliver Ho (itsoliverrr0929)
 * Joshua Chan (JoshuaC445)
 
@@ -30,8 +30,6 @@ All other assets were created / taken by Adler.
 1. Make sure all the modules needed (See: Modules Used)
 2. Ready to run! Run menuScreen.py. That's the title screen.
 
-
-
 --Game Description--
 In Project Monster Slayers, your goal is to survive as long as you can in an unending wave of enemies.
 You have a gun that you can use to shoot them and move yourself around. This is, in fact, your only way
@@ -50,4 +48,4 @@ build more powerful!
 
 Features 13 buffs and 10 debuffs.
 
-Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/project-monster-slayers
+Github Link: https://github.com/itsoliverrr0929/CS-1011/tree/project-monster-slayers/project-monster-slayers
