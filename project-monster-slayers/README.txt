@@ -14,6 +14,7 @@ https://www.myinstants.com/en/instant/discord-cat-scream-35076/
 IMAGES:
 https://tenor.com/view/gog-alien-dog-gog-alien-alien-dog-gif-9397488283710425951
 https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.pinterest.com%2Fdae014%2Fcat%2F&opi=89978449
+Title screen art: Joshua
 
 All other assets were created / taken by Adler.
 
