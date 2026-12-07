@@ -734,7 +734,7 @@ def handleBulletCollision(projectileIndex):
         enemyRadius = ENEMY_TYPES[enemy["type"]][2]
         distance = math.sqrt(math.pow(enemy["position"]["x"] - projectile[1]["x"], 2) + math.pow(enemy["position"]["y"] - projectile[1]["y"], 2))
         if(distance <= enemyRadius):
-            playerHitSound.play().set_volume(random.random() * 0.5 + 0.5)
+            playerHitSound.play().set_volume(random.random() * 0.4 + 0.1)
             # Collide!
             dmg = projectileDamage
             if(random.random() < critChance):
