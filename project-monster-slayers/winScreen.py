@@ -114,5 +114,5 @@ def setScore(score, time):
     score_label.config(text = "Score: " + str(score))
     mins = math.floor(time / 60)
     secs = math.floor(time % 60)
-    time_label.config(text = "Time Survived: " + str(mins) + ":" + str(secs))
+    time_label.config(text = "Time Survived: " + str(mins) + ":" + f"{secs:02d}")
     win.mainloop()

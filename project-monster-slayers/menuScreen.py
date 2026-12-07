@@ -4,18 +4,18 @@ import tkinter as tk
 def menu_screen():
     def doPlay():
         Menu.destroy()
-    import main
+        import main
 
     def doCredits():
         Menu.destroy()
-        import Credits
+        import credits
     #Menu Setup
     global Menu
     Menu = tk.Tk()
     Menu.geometry("1280x720")
     Menu.config(bg="black")
     Menu.title("Menu Screen")
-    background_image = tk.PhotoImage(file="Monster Menu Screen.png")
+    background_image = tk.PhotoImage(file="assets/Monster Menu Screen.png")
     #Labels
     background_Label = tk.Label(Menu, image=background_image)
     title_Label = tk.Label(Menu, text="Monster Slayers",font=("Impact",60), fg="yellow", bg="green")
