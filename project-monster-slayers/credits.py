@@ -97,6 +97,7 @@ def Credit_Screen():
     Oliver_Label= tk.Label(credit,text="Oliver"+
                            "\n"+"Win screen_V3+code"+
                            "\n"+"Project Management/Documentation"+
+                           "\n"+"Card ideas & implementation"+
                            "\n"+"github repository+management"
                            ,font=("Arial",15),fg="black",bg="gray")
     #Label Placement

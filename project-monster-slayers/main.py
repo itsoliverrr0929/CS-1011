@@ -42,6 +42,8 @@ PLAYER_OUTLINE_COLOR = "#9c7734"
 PLAYER_MAX_AMMO = 6
 PLAYER_RELOAD_TIME = 1
 
+ammoPercentageLerp = 1.0
+
 projectilesPerShot = 1
 projectileSpread = 0.01
 
@@ -796,15 +798,15 @@ def handlePlayerEnemyCollision(enemy):
             enemies.pop(enemies.index(enemy))
 
 def moveCenterTo(itemID, targetCX, targetCY):
-    percentage = 1 - playerAmmo / PLAYER_MAX_AMMO
-    topLeftXOffset = -math.cos(min(max(percentage, 0.25), 0.5) * 2 * math.pi) * PLAYER_RADIUS_SIZE + 6
-    topLeftYOffset = math.sin(min(0.25, percentage) * 2 * math.pi) * PLAYER_RADIUS_SIZE + 6
+    percentage = 1 - ammoPercentageLerp
+    topLeftXOffset = -math.cos(min(max(percentage, 0.25), 0.5) * 2 * math.pi) * (PLAYER_RADIUS_SIZE + 3) + 3
+    topLeftYOffset = math.sin(min(0.25, percentage) * 2 * math.pi) * (PLAYER_RADIUS_SIZE + 6)
     
     canvas.moveto(itemID, round(targetCX - topLeftXOffset), round(targetCY - topLeftYOffset))
 
 particles = []
-def createParticle(position, color, velocity, lifetime):
-    randSize = random.randint(1, 3)
+def createParticle(position, color, velocity, lifetime, size):
+    randSize = random.randint(size[0], size[1])
     particleInstance = canvas.create_rectangle(
         position["x"] - randSize,
         position["y"] - randSize,
@@ -820,7 +822,7 @@ def createParticle(position, color, velocity, lifetime):
         "remainingLifetime": lifetime
     })
 
-def createParticleBurst(amount, position, color, angle, spread, strength, strengthSpread, lifetime):
+def createParticleBurst(amount, position, color, angle, spread, strength, strengthSpread, lifetime, size = [1,3]):
     for i in range(amount):
         angle = random.uniform(angle - spread, angle + spread)
         strength = random.uniform(strength - strengthSpread, strength + strengthSpread)
@@ -828,7 +830,7 @@ def createParticleBurst(amount, position, color, angle, spread, strength, streng
             "x": math.cos(angle) * strength,
             "y": math.sin(angle) * strength
         }
-        createParticle(position, color, velocity, lifetime)
+        createParticle(position, color, velocity, lifetime, size)
 
 
 currentReloadTime = 0
@@ -839,7 +841,7 @@ pauseRenderLoop = False
 lastTime = time.time()
 # Main rendering loop! All frame-by-frame calculations go here, like movement.
 def renderLoop():
-    global lastTime, timeSinceLastEnemy, inReloadState, playerAmmo, currentReloadTime
+    global lastTime, timeSinceLastEnemy, inReloadState, playerAmmo, currentReloadTime, ammoPercentageLerp
 
     windowWidth = root.winfo_width()
     windowHeight = root.winfo_height()
@@ -864,7 +866,7 @@ def renderLoop():
     playerPosition["x"] += playerVelocity["x"] * dt
     playerPosition["y"] += playerVelocity["y"] * dt
     canvas.moveto(player, playerPosition["x"] - PLAYER_RADIUS_SIZE - 3, playerPosition["y"] - PLAYER_RADIUS_SIZE - 3)
-    canvas.itemconfigure(playerEmptyAmmoSlice, extent = min((1 - playerAmmo / PLAYER_MAX_AMMO) * 360, 359.9))
+    canvas.itemconfigure(playerEmptyAmmoSlice, extent = min((1 - ammoPercentageLerp) * 360, 359.9))
     moveCenterTo(playerEmptyAmmoSlice, playerPosition["x"] + 1, playerPosition["y"] + 1)
 
     if(math.sqrt(math.pow(playerVelocity["x"], 2) + math.pow(playerVelocity["y"], 2)) > 300 and random.random() > 0.7):
@@ -873,7 +875,7 @@ def renderLoop():
                 playerPosition,
                 "#509850",
                 0,
-                math.tau, 1, 1, 0.6)
+                math.tau, 1, 1, 0.6, [2, 4])
 
 
     # Constraining player positions to the screen bounds.
@@ -894,6 +896,8 @@ def renderLoop():
         playerPosition["y"] = windowHeight
         playerVelocity["y"] *= -1
         if(electricFenceActive): decreasePlayerHealth()
+
+    ammoPercentageLerp = ammoPercentageLerp + (playerAmmo / PLAYER_MAX_AMMO - ammoPercentageLerp) * 0.3
 
     # Updating projectile positions and culling if out of bounds
     i = 0
