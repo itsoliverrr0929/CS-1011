@@ -4,7 +4,7 @@ import tkinter as tk
 def menu_screen():
     def doPlay():
         Menu.destroy()
-    import main
+        import main
 
     def doCredits():
         Menu.destroy()
